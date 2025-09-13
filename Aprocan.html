@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-page Buttons with Back</title>
+  <style>
+  
+
+    .ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgb(158, 158, 237);
+      color: #fff;
+      font-size: 20px;
+      padding: 7px;
+      top: 50px;
+      left: 10px;
+      z-index: 1000;
+    }
+
+    /* Animated text */
+    .ticker span {
+      display: inline-block;
+      padding-left: 100%; /* start off-screen (right side) */
+      animation: scrollText 12s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sign Up Form Section -->
+
+
+  <!-- Ticker Section -->
+  <div class="ticker">
+    <span id="tickerText"></span>
+  </div>
+
+  <script>
+    // Your points/sentences
+    const sentences = [
+      "Knowledge is Power 💡 – When you know the law, no one can silence you.",
+
+"Ignorance is Weakness ❌ – Not knowing your rights makes you an easy target.",
+
+"Stand Tall, Fear None 🛡️ – The law gives you courage to face injustice boldly.",
+
+"Be the Voice of Change ✊🏻 – Every great revolution started with people who knew their rights.",
+
+"Freedom Needs Awareness 🔑 – Rights are useless unless you know and use them.",
+
+"Turn Knowledge into Strength ⚡ – Law transforms ordinary people into fearless citizens.",
+
+"Protect Your Future 🌍 – Learning laws today saves you and your family tomorrow.",
+
+"From Silent to Strong 🔥 – Don’t suffer quietly; law gives you the words to fight back.",
+
+"Respect Comes with Awareness 💪 – People listen when you speak with the power of law.",
+
+"Be a Warrior of Justice ⚖️ – The strongest citizens are those armed with legal knowledge."
+    ];
+
+    // Pick a random sentence
+    const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+
+    // Put it inside ticker
+    document.getElementById("tickerText").textContent = randomSentence;
+    function showPage(pageId) {
+    // Hide the buttons container
+    document.getElementById('buttonsContainer').style.display = 'none';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+
+    // Show the requested page
+    document.getElementById(pageId).style.display = 'block';
+  }
+  function goBack() {
+    // Show the buttons container
+    document.getElementById('buttonsContainer').style.display = 'flex';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+  }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Grid container for cards */
+    #buttonsContainer {
+      display: flex;
+      flex-direction: column;
+      
+      gap: 20px;
+      width: 100%;
+      margin-top: 25px;
+    }
+    .content button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #388E3C;
+    }
+
+    /* Hide all content sections initially */
+    .content {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color:#070707;">🏛️CANADA</h1></center>
+
+  <!-- Card Container -->
+  <div id="buttonsContainer">
+    <div class="card" onclick="showPage('page1')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" alt="Human Rights">
+      <h3>Human Rights in the Canada</h3>
+      <p>Fundamental freedoms and equality for every person.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page2')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" alt="Women Rights">
+      <h3>Canada's Women Rights</h3>
+      <p>Equality, dignity and protection for women in society.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page3')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Child Laws">
+      <h3>Child Laws in the Canada</h3>
+      <p>Safety, education and protection of children.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page4')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Crime Laws">
+
+      <h3>Crime Laws in the Canada</h3>
+      <p>Key sections of IPC, CrPC, and other laws.</p>
+      <button>Click Here to Go</button>
+    </div>
+  </div>
+</head>
+<body>
+
+  <!-- Buttons Container -->
+
+  <!-- Content Areas -->
+  <div id="page1" class="content" style="background-color:mintcream;">
+    <center><h2 style="color: blue;">🏛️ BASIC HUMAN RIGHTS</h2></center>
+    
+
+<h2 style="color:palevioletred;">Fundamental Rights in Canada (Primarily from the Canadian Charter of Rights and Freedoms)</h2>
+
+<p>These rights protect individuals against any unfair treatment by the state and guarantee freedoms essential for the development of every person.</p>
+<ol>
+    <li><strong>Right to Equality</strong>
+      <ul>
+        <li>Equality before and under the law (Section 15, Charter)</li>
+        <li>Prohibition of discrimination based on race, national or ethnic origin, colour, religion, sex, age, or mental or physical disability</li>
+        <li>Rights of Indigenous peoples and protection of cultural identity</li>
+        <li>Affirmative action programs to improve opportunities for disadvantaged groups</li>
+      </ul>
+    </li>
+    <li><strong>Right to Freedom</strong>
+      <ul>
+        <li>Freedom of thought, belief, opinion, and expression (Section 2)</li>
+        <li>Freedom of peaceful assembly and association</li>
+        <li>Freedom of religion and conscience</li>
+        <li>Right to vote and participate in political activities</li>
+      </ul>
+    </li>
+    <li><strong>Right Against Exploitation</strong>
+      <ul>
+        <li>Abolition of slavery and forced labor</li>
+        <li>Protection against human trafficking and exploitation</li>
+        <li>Laws to prevent child labor and exploitation</li>
+      </ul>
+    </li>
+    <li><strong>Right to Freedom of Religion</strong>
+      <ul>
+        <li>Right to practice religion freely without government interference</li>
+        <li>Protection from religious discrimination</li>
+        <li>Separation of church and state principles</li>
+      </ul>
+    </li>
+    <li><strong>Cultural and Educational Rights</strong>
+      <ul>
+        <li>Right to minority language education (Sections 23 and 25, Charter)</li>
+        <li>Protection and promotion of Indigenous languages and cultures</li>
+        <li>Access to public education and cultural programs</li>
+      </ul>
+    </li>
+    <li><strong>Right to Legal Remedies</strong>
+      <ul>
+        <li>Right to a fair trial and due process (Sections 7-14)</li>
+        <li>Protection against arbitrary detention or imprisonment</li>
+        <li>Access to legal counsel and legal aid services</li>
+        <li>Right to challenge government actions in court</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page2" class="content" style="background-color: beige;">
+  <center><h1 style="color: blue;">👩‍⚖️Basic Women's Rights in Canada</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Women</h2>
+
+  <p>These rights protect women from discrimination, ensure equal opportunity, and empower them in social, political, and economic life.</p>
+
+<ol>
+    <li><strong>Right to Equality</strong>
+      <ul>
+        <li>Equal pay for equal work (Canadian Human Rights Act)</li>
+        <li>Protection from gender-based discrimination and harassment</li>
+        <li>Programs to advance women's equality and leadership opportunities</li>
+      </ul>
+    </li>
+    <li><strong>Right to Safety</strong>
+      <ul>
+        <li>Laws addressing domestic violence and sexual assault (Criminal Code provisions)</li>
+        <li>Support services including shelters, counseling, and legal protection orders</li>
+        <li>Measures to combat human trafficking and exploitation of women</li>
+      </ul>
+    </li>
+    <li><strong>Reproductive Rights</strong>
+      <ul>
+        <li>Access to contraception and abortion (legal and protected under Canadian law)</li>
+        <li>Maternity leave and parental benefits (Employment Insurance Program)</li>
+        <li>Protection from pregnancy and childbirth-related discrimination</li>
+      </ul>
+    </li>
+    <li><strong>Right to Political Participation</strong>
+      <ul>
+        <li>Right to vote and run for public office</li>
+        <li>Initiatives to promote women’s political engagement and representation</li>
+      </ul>
+    </li>
+    <li><strong>Right to Education and Employment</strong>
+      <ul>
+        <li>Equal access to education and training programs</li>
+        <li>Workplace protections for pregnant women and parents</li>
+        <li>Programs supporting women’s economic empowerment</li>
+      </ul>
+    </li>
+    <li><strong>Health and Wellbeing</strong>
+      <ul>
+        <li>Access to comprehensive health services including mental health care</li>
+        <li>Support for women’s specific health needs</li>
+      </ul>
+    </li>
+  </ol>
+  <button onclick="goBack()">Back</button>
+  </div>
+  <div id="page3" class="content">
+    <center><h1 style="color: blue;">Basic Child Rights in Canada</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Children</h2>
+  <p>These rights protect children’s well-being, development, safety, and education, ensuring their healthy growth and protection from harm.</p>
+
+<ol>
+    <li><strong>Right to Protection</strong>
+      <ul>
+        <li>Protection from abuse and neglect (Child and Family Services Acts in provinces)</li>
+        <li>Child welfare services and intervention programs</li>
+        <li>Laws against child exploitation and trafficking</li>
+      </ul>
+    </li>
+    <li><strong>Right to Education</strong>
+      <ul>
+        <li>Compulsory education laws varying by province</li>
+        <li>Support for children with disabilities and special educational needs</li>
+        <li>Access to minority language education rights</li>
+      </ul>
+    </li>
+    <li><strong>Right to Health</strong>
+      <ul>
+        <li>Access to healthcare services including vaccinations</li>
+        <li>Child mental health programs and support</li>
+        <li>Protection from harmful substances and environments</li>
+      </ul>
+    </li>
+    <li><strong>Right to Participation</strong>
+      <ul>
+        <li>Right of children to be heard in legal and welfare decisions</li>
+        <li>Youth justice system emphasizing rehabilitation</li>
+        <li>Protection from child labor and exploitation</li>
+      </ul>
+    </li>
+    <li><strong>Family and Welfare Rights</strong>
+      <ul>
+        <li>Support for families in need (child benefits, social services)</li>
+        <li>Regulation of adoption and foster care systems</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page4" class="content" style="background-color:rgb(255, 253, 253)">
+    <center><h1 style="color: blue;">MAJOR CRIME LAWS IN CANADA</h1></center>
+  <h2 style="color: palevioletred;">⚖️Comprehensive Overview of Crime Laws and Rights </h2>
+  <p>These laws define offenses, prescribe punishments, and ensure justice and public safety.</p>
+<ol>
+    <li><strong>Right to Fair Trial</strong>
+      <ul>
+        <li>Presumption of innocence until proven guilty (Charter Section 11(d))</li>
+        <li>Right to legal counsel and fair hearing</li>
+        <li>Right to trial by jury in serious offenses</li>
+      </ul>
+    </li>
+    <li><strong>Protection from Cruel and Unusual Punishment</strong>
+      <ul>
+        <li>Prohibition of cruel and unusual treatment or punishment (Charter Section 12)</li>
+        <li>Standards for detention and prison conditions</li>
+      </ul>
+    </li>
+    <li><strong>Crime Prevention and Enforcement</strong>
+      <ul>
+        <li>Police powers governed by the Criminal Code and provincial legislation</li>
+        <li>Regulations on search, arrest, and detention procedures</li>
+        <li>Use of surveillance and anti-terrorism measures balanced with rights</li>
+      </ul>
+    </li>
+    <li><strong>Specific Crime Categories</strong>
+      <ul>
+        <li>Theft, fraud, and property crimes</li>
+        <li>Violent crimes including assault, sexual assault, and homicide</li>
+        <li>Drug offenses regulated by the Controlled Drugs and Substances Act</li>
+        <li>Sexual offenses and exploitation laws</li>
+        <li>Anti-terrorism laws and public safety measures</li>
+      </ul>
+    </li>
+    <li><strong>Victim Rights</strong>
+      <ul>
+        <li>Protection and support services for victims of crime</li>
+        <li>Restorative justice programs and compensation</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide buttons container
+      document.getElementById('buttonsContainer').style.display = 'none';
+
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show the selected content div
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function goBack() {
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show buttons container again
+      document.getElementById('buttonsContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

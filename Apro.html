@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up</title>
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      margin-top: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="welcome-text">
+      <h1 style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">🏛️Government Laws in Different countries</h1>
+      <li>Please create an account to get started.</li>
+    </div>
+  <div class="container">
+    <h2>Create an Account</h2>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="you@example.com" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Enter password" required>
+
+    <label for="country">Country:</label>
+    <select id="country" required>
+      <option value="">Select your country</option>
+      <option value="India"><span class="flag-icon flag-icon-in"></span> India</option>
+      <option value="USA">United States</option>
+      <option value="UK">United Kingdom</option>
+      <option value="Canada">Canada</option>
+    </select>
+
+    <button onclick="register()">Sign Up</button>
+    <!-- Success message placeholder -->
+<p id="message" style="text-align: center; color: green; font-weight: bold;"></p>
+
+  </div>
+
+  <script>
+    function register() {
+         // Prevent form from refreshing
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const country = document.getElementById('country').value;
+
+      if (!email || !password || !country) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+      }
+      const userData = { email, password, country };
+  localStorage.setItem('user', JSON.stringify(userData));
+alert("Account created successfully✅");
+
+      switch(country) {
+      case 'India':
+        window.location.href = 'AproInd.html';
+        break;
+      case 'USA':
+        window.location.href = 'Aprous.html';
+        break;
+      case 'UK':
+        window.location.href = 'AproUK.html'; // Note: The file you have is named "Aprouk.html" so adjust accordingly
+        break;
+      case 'Canada':
+        window.location.href = 'Aprocan.html';
+        break;
+      default:
+        alert("Invalid country selected.");
+    }
+    }
+  </script>
+</body>
+</html>

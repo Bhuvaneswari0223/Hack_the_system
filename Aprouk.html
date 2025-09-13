@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-page Buttons with Back</title>
+  <style>
+  
+
+    .ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgb(158, 158, 237);
+      color: #fff;
+      font-size: 20px;
+      padding: 7px;
+      top: 50px;
+      left: 10px;
+      z-index: 1000;
+    }
+
+    /* Animated text */
+    .ticker span {
+      display: inline-block;
+      padding-left: 100%; /* start off-screen (right side) */
+      animation: scrollText 12s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sign Up Form Section -->
+
+
+  <!-- Ticker Section -->
+  <div class="ticker">
+    <span id="tickerText"></span>
+  </div>
+
+  <script>
+    // Your points/sentences
+    const sentences = [
+      "Knowledge is Power 💡 – When you know the law, no one can silence you.",
+
+"Ignorance is Weakness ❌ – Not knowing your rights makes you an easy target.",
+
+"Stand Tall, Fear None 🛡️ – The law gives you courage to face injustice boldly.",
+
+"Be the Voice of Change ✊🏻 – Every great revolution started with people who knew their rights.",
+
+"Freedom Needs Awareness 🔑 – Rights are useless unless you know and use them.",
+
+"Turn Knowledge into Strength ⚡ – Law transforms ordinary people into fearless citizens.",
+
+"Protect Your Future 🌍 – Learning laws today saves you and your family tomorrow.",
+
+"From Silent to Strong 🔥 – Don’t suffer quietly; law gives you the words to fight back.",
+
+"Respect Comes with Awareness 💪 – People listen when you speak with the power of law.",
+
+"Be a Warrior of Justice ⚖️ – The strongest citizens are those armed with legal knowledge."
+    ];
+
+    // Pick a random sentence
+    const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+
+    // Put it inside ticker
+    document.getElementById("tickerText").textContent = randomSentence;
+    function showPage(pageId) {
+    // Hide the buttons container
+    document.getElementById('buttonsContainer').style.display = 'none';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+
+    // Show the requested page
+    document.getElementById(pageId).style.display = 'block';
+  }
+  function goBack() {
+    // Show the buttons container
+    document.getElementById('buttonsContainer').style.display = 'flex';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+  }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Grid container for cards */
+    #buttonsContainer {
+      display: flex;
+      flex-direction: column;
+      
+      gap: 20px;
+      width: 100%;
+      margin-top: 25px;
+    }
+    .content button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #388E3C;
+    }
+
+    /* Hide all content sections initially */
+    .content {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color:#070707;">🏛️UNITED KINGDOM</h1></center>
+  <!-- Card Container -->
+  <div id="buttonsContainer">
+    <div class="card" onclick="showPage('page1')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" alt="Human Rights">
+      <h3>Human Rights in the UK</h3>
+      <p>Fundamental freedoms and equality for every person.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page2')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" alt="Women Rights">
+      <h3>UK's Women Rights</h3>
+      <p>Equality, dignity and protection for women in society.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page3')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Child Laws">
+      <h3>Child Laws in the UK</h3>
+      <p>Safety, education and protection of children.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page4')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Crime Laws">
+
+      <h3>Crime Laws in the UK</h3>
+      <p>Key sections of IPC, CrPC, and other laws.</p>
+      <button>Click Here to Go</button>
+    </div>
+  </div>
+</head>
+<body>
+
+  <!-- Buttons Container -->
+
+  <!-- Content Areas -->
+  <div id="page1" class="content" style="background-color:mintcream;">
+    <center><h2 style="color: blue;">🏛️ BASIC HUMAN RIGHTS</h2></center>
+    
+
+<h2 style="color:palevioletred;">Fundamental Rights in the United Kingdom (Primarily from the Human Rights Act 1998 and other legislation)</h2>
+<p>These rights protect individuals from unfair treatment by the state and ensure freedoms essential for human dignity and development.</p>
+  <ol>
+    <li><strong>Right to Equality</strong>
+      <ul>
+        <li>Equal treatment and protection under the Equality Act 2010</li>
+        <li>Prohibition of discrimination based on race, religion, gender, age, disability, sexual orientation, and gender identity</li>
+        <li>Rights of people with disabilities under the Equality Act 2010 and the UN Convention on the Rights of Persons with Disabilities</li>
+        <li>Positive action provisions to help disadvantaged groups</li>
+      </ul>
+    </li>
+    <li><strong>Right to Freedom</strong>
+      <ul>
+        <li>Freedom of speech and expression (Article 10, Human Rights Act)</li>
+        <li>Freedom to peaceful assembly and association (Article 11)</li>
+        <li>Right to privacy and family life (Article 8)</li>
+        <li>Freedom of thought, conscience, and religion (Article 9)</li>
+        <li>Right to marry and found a family (Article 12)</li>
+        <li>Protection of personal data (Data Protection Act 2018 and GDPR)</li>
+      </ul>
+    </li>
+    <li><strong>Right Against Exploitation</strong>
+      <ul>
+        <li>Abolition of slavery and forced labor (Modern Slavery Act 2015)</li>
+        <li>Prohibition of human trafficking and exploitation</li>
+        <li>Child labor laws protecting minors from hazardous work</li>
+      </ul>
+    </li>
+    <li><strong>Right to Freedom of Religion</strong>
+      <ul>
+        <li>Freedom to practice any religion or belief without interference</li>
+        <li>Protection against religious discrimination in employment, education, and public services</li>
+        <li>No state religion; separation of church and state</li>
+      </ul>
+    </li>
+    <li><strong>Cultural and Educational Rights</strong>
+      <ul>
+        <li>Right to education (Education Act 1996)</li>
+        <li>Rights to preserve cultural identity and language rights (Welsh Language Act 1993)</li>
+        <li>Access to cultural and artistic life</li>
+      </ul>
+    </li>
+    <li><strong>Right to Legal Remedies</strong>
+      <ul>
+        <li>Right to a fair trial (Article 6)</li>
+        <li>Protection against unlawful detention (Article 5)</li>
+        <li>Right to access justice and legal aid</li>
+        <li>Judicial review of government decisions</li>
+      </ul>
+    </li>
+  </ol>
+
+  <button onclick="goBack()">Back</button>
+  </div>
+  <div id="page2" class="content" style="background-color: beige;">
+  <center><h1 style="color: blue;">👩‍⚖️Basic Women's Rights in UK</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Women</h2>
+<strong>Comprehensive Rights and Protections for Women</strong>
+  <ol>
+    <li><strong>Right to Equality</strong>
+      <ul>
+        <li>Equal pay for equal work (Equality Act 2010)</li>
+        <li>Protection from workplace discrimination based on sex or gender identity</li>
+        <li>Measures to address gender imbalance in leadership and education</li>
+      </ul>
+    </li>
+    <li><strong>Right to Safety</strong>
+      <ul>
+        <li>Protection against domestic abuse, harassment, and stalking (Domestic Abuse Act 2021)</li>
+        <li>Access to refuges, counseling, and legal protection orders</li>
+        <li>Laws against sexual harassment and assault</li>
+      </ul>
+    </li>
+    <li><strong>Reproductive Rights</strong>
+      <ul>
+        <li>Access to contraception and abortion services (Abortion Act 1967, with restrictions varying by region)</li>
+        <li>Maternity leave and workplace protections (Employment Rights Act 1996)</li>
+        <li>Rights related to pregnancy discrimination and parental leave</li>
+      </ul>
+    </li>
+    <li><strong>Right to Political Participation</strong>
+      <ul>
+        <li>Right to vote and stand for office (Representation of the People Acts)</li>
+        <li>Measures to encourage women’s participation in politics and public life</li>
+      </ul>
+    </li>
+    <li><strong>Right to Education and Employment</strong>
+      <ul>
+        <li>Equal access to education and training opportunities</li>
+        <li>Support for women returning to work after childbirth</li>
+        <li>Protection from discrimination related to pregnancy and childcare responsibilities</li>
+      </ul>
+    </li>
+    <li><strong>Health and Wellbeing</strong>
+      <ul>
+        <li>Access to gender-specific healthcare services</li>
+        <li>Mental health support tailored for women’s needs</li>
+      </ul>
+    </li>
+  </ol>
+   <button onclick="goBack()">Back</button>
+  </div>
+  <div id="page3" class="content">
+    <center><h1 style="color: blue;">Basic Child Rights in UK</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Children</h2>
+  <h2>Detailed Rights and Protections for Children</h2>
+  <ol>
+    <li><strong>Right to Protection</strong>
+      <ul>
+        <li>Safeguarding against abuse, neglect, and exploitation (Children Act 1989 & 2004)</li>
+        <li>Child protection procedures and multi-agency cooperation</li>
+        <li>Laws against child trafficking and exploitation</li>
+      </ul>
+    </li>
+    <li><strong>Right to Education</strong>
+      <ul>
+        <li>Compulsory education from age 5 to 18 (Education Act 1996)</li>
+        <li>Special educational needs and disabilities (SEND) support</li>
+        <li>Right to free school meals and educational support services</li>
+      </ul>
+    </li>
+    <li><strong>Right to Health</strong>
+      <ul>
+        <li>Access to healthcare, vaccinations, and health education</li>
+        <li>Protection from harmful substances and environments</li>
+        <li>Child mental health services and safeguarding</li>
+      </ul>
+    </li>
+    <li><strong>Right to Participation</strong>
+      <ul>
+        <li>Right of children to express their views in legal and care decisions (Children Act 1989)</li>
+        <li>Youth justice principles focusing on rehabilitation, not punishment</li>
+        <li>Protection from child labor and exploitation</li>
+      </ul>
+    </li>
+    <li><strong>Family and Welfare Rights</strong>
+      <ul>
+        <li>Support for families in need (welfare benefits, parenting support)</li>
+        <li>Adoption and fostering regulations to protect children’s welfare</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page4" class="content" style="background-color:rgb(255, 253, 253)">
+    <center><h1 style="color: blue;">MAJOR CRIME LAWS IN UK</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Crime Laws in the United Kingdom</h2>
+  <h2>Comprehensive Overview of Crime Laws and Rights</h2>
+  <ol>
+    <li><strong>Right to Fair Trial</strong>
+      <ul>
+        <li>Presumption of innocence until proven guilty</li>
+        <li>Right to legal representation and to appeal convictions</li>
+        <li>Right to a public hearing within a reasonable time (Article 6, Human Rights Act)</li>
+      </ul>
+    </li>
+    <li><strong>Protection from Cruel and Unusual Punishment</strong>
+      <ul>
+        <li>Prohibition of torture, inhumane or degrading treatment (Article 3)</li>
+        <li>Regulations on prison conditions and treatment of detainees</li>
+      </ul>
+    </li>
+    <li><strong>Crime Prevention and Enforcement</strong>
+      <ul>
+        <li>Police powers regulated under the Police and Criminal Evidence Act 1984 (PACE)</li>
+        <li>Laws governing search, arrest, detention, and interrogation procedures</li>
+        <li>Use of surveillance and anti-terrorism powers balanced with privacy rights</li>
+      </ul>
+    </li>
+    <li><strong>Specific Crime Categories</strong>
+      <ul>
+        <li>Theft, robbery, and fraud (Theft Act 1968, Fraud Act 2006)</li>
+        <li>Violent crimes including assault and homicide</li>
+        <li>Drug-related offenses (Misuse of Drugs Act 1971)</li>
+        <li>Sexual offenses (Sexual Offences Act 2003)</li>
+        <li>Anti-terrorism and public safety laws (Counter-Terrorism and Security Act)</li>
+      </ul>
+    </li>
+    <li><strong>Victim Rights</strong>
+      <ul>
+        <li>Protection and support for victims of crime</li>
+        <li>Restorative justice and compensation schemes</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide buttons container
+      document.getElementById('buttonsContainer').style.display = 'none';
+
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show the selected content div
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function goBack() {
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show buttons container again
+      document.getElementById('buttonsContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-page Buttons with Back</title>
+  <style>
+  
+
+    .ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgb(158, 158, 237);
+      color: #fff;
+      font-size: 20px;
+      padding: 7px;
+      top: 50px;
+      left: 10px;
+      z-index: 1000;
+    }
+
+    /* Animated text */
+    .ticker span {
+      display: inline-block;
+      padding-left: 100%; /* start off-screen (right side) */
+      animation: scrollText 12s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sign Up Form Section -->
+
+
+  <!-- Ticker Section -->
+  <div class="ticker">
+    <span id="tickerText"></span>
+  </div>
+
+  <script>
+    // Your points/sentences
+    const sentences = [
+      "Knowledge is Power 💡 – When you know the law, no one can silence you.",
+
+"Ignorance is Weakness ❌ – Not knowing your rights makes you an easy target.",
+
+"Stand Tall, Fear None 🛡️ – The law gives you courage to face injustice boldly.",
+
+"Be the Voice of Change ✊🏻 – Every great revolution started with people who knew their rights.",
+
+"Freedom Needs Awareness 🔑 – Rights are useless unless you know and use them.",
+
+"Turn Knowledge into Strength ⚡ – Law transforms ordinary people into fearless citizens.",
+
+"Protect Your Future 🌍 – Learning laws today saves you and your family tomorrow.",
+
+"From Silent to Strong 🔥 – Don’t suffer quietly; law gives you the words to fight back.",
+
+"Respect Comes with Awareness 💪 – People listen when you speak with the power of law.",
+
+"Be a Warrior of Justice ⚖️ – The strongest citizens are those armed with legal knowledge."
+    ];
+
+    // Pick a random sentence
+    const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+
+    // Put it inside ticker
+    document.getElementById("tickerText").textContent = randomSentence;
+    function showPage(pageId) {
+    // Hide the buttons container
+    document.getElementById('buttonsContainer').style.display = 'none';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+
+    // Show the requested page
+    document.getElementById(pageId).style.display = 'block';
+  }
+  function goBack() {
+    // Show the buttons container
+    document.getElementById('buttonsContainer').style.display = 'flex';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+  }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Grid container for cards */
+    #buttonsContainer {
+      display: flex;
+      flex-direction: column;
+      
+      gap: 20px;
+      width: 100%;
+      margin-top: 25px;
+    }
+    .content button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #388E3C;
+    }
+
+    /* Hide all content sections initially */
+    .content {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color:#070707;">🏛️INDIA</h1></center>
+  <!-- Card Container -->
+  <div id="buttonsContainer">
+    <div class="card" onclick="showPage('page1')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" alt="Human Rights">
+      <h3>Human Rights in India</h3>
+      <p>Fundamental freedoms and equality for every person.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page2')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" alt="Women Rights">
+      <h3>India's Women Rights</h3>
+      <p>Equality, dignity and protection for women in society.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page3')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Child Laws">
+      <h3>Child Laws in the India</h3>
+      <p>Safety, education and protection of children.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page4')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Crime Laws">
+
+      <h3>Crime Laws in India</h3>
+      <p>Key sections of IPC, CrPC, and other laws.</p>
+      <button>Click Here to Go</button>
+    </div>
+  </div>
+</head>
+<body>
+
+  <!-- Buttons Container -->
+
+  <!-- Content Areas -->
+  <div id="page1" class="content" style="background-color:mintcream;">
+    <center><h2 style="color: blue;">BASIC HUMAN RIGHTS</h2></center>
+    
+
+<h2 style="color:palevioletred;">⚖️&nbsp;&nbsp;Fundamental Rights in India (Part III of the Constitution)</h2>
+
+<p>These rights protect individuals against any unfair treatment by the state and guarantee freedoms essential for the development of every person.</p>
+
+<ol>
+  <li><strong>Right to Equality (Articles 14-18)</strong>
+    <ul>
+      <li>Equality before law and equal protection by law (Article 14)</li>
+      <li>No discrimination on grounds of religion, race, caste, sex, or place of birth (Article 15)</li>
+      <li>Equality of opportunity in public employment (Article 16)</li>
+      <li>Abolition of untouchability (Article 17)</li>
+      <li>Abolition of titles except military and academic (Article 18)</li>
+    </ul>
+  </li>
+  <li><strong>Right to Freedom (Articles 19-22)</strong>
+    <ul>
+      <li>Freedom of speech and expression (Article 19(1)(a))</li>
+      <li>Freedom to assemble peacefully (Article 19(1)(b))</li>
+      <li>Freedom to form associations or unions (Article 19(1)(c))</li>
+      <li>Freedom to move freely throughout India (Article 19(1)(d))</li>
+      <li>Freedom to reside and settle anywhere in India (Article 19(1)(e))</li>
+      <li>Freedom to practice any profession or occupation (Article 19(1)(g))</li>
+      <li>Protection against arbitrary arrest and detention (Article 22)</li>
+    </ul>
+  </li>
+  <li><strong>Right against Exploitation (Articles 23-24)</strong>
+    <ul>
+      <li>Prohibition of human trafficking and forced labor (Article 23)</li>
+      <li>Prohibition of child labor in hazardous jobs (Article 24)</li>
+    </ul>
+  </li>
+  <li><strong>Right to Freedom of Religion (Articles 25-28)</strong>
+    <ul>
+      <li>Freedom to profess, practice, and propagate religion (Article 25)</li>
+      <li>Freedom to manage religious affairs (Article 26)</li>
+      <li>Freedom from paying taxes for promotion of any religion (Article 27)</li>
+      <li>Freedom from attending religious instruction or worship in certain educational institutions (Article 28)</li>
+    </ul>
+  </li>
+  <li><strong>Cultural and Educational Rights (Articles 29-30)</strong>
+    <ul>
+      <li>Protection of interests of minorities to conserve their culture, language, and script (Article 29)</li>
+      <li>Right of minorities to establish and administer educational institutions (Article 30)</li>
+    </ul>
+  </li>
+  <li><strong>Right to Constitutional Remedies (Article 32)</strong>
+    <ul>
+      <li>The right to move the Supreme Court for enforcement of fundamental rights through writs like habeas corpus, mandamus, prohibition, certiorari, and quo warranto.</li>
+    </ul>
+  </li>
+</ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page2" class="content" style="background-color: beige;">
+  <center><h1 style="color: blue;">Basic Women's Rights in India</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Women</h2>
+
+  <p>These rights protect women against unfair treatment, guarantee equality, and provide safety, dignity, and freedom in personal and professional life.</p>
+
+  <ol>
+    <li><b>Right to Equality (Articles 14–16)</b>
+      <ul>
+        <li>Equality before law and equal protection by law (Article 14)</li>
+        <li>No discrimination on grounds of sex, caste, religion, or place of birth (Article 15)</li>
+        <li>Equal opportunity in public employment and jobs (Article 16)</li>
+      </ul>
+    </li>
+    <li><b>Right to Life and Dignity (Article 21)</b>
+      <ul>
+        <li>Every woman has the right to live with dignity, safety, and personal liberty.</li>
+        <li>Right to make choices about her own life and body.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Education (Article 21A)</b>
+      <ul>
+        <li>Girls between 6–14 years have the right to free and compulsory education.</li>
+      </ul>
+    </li>
+
+    <li><b>Right against Exploitation (Articles 23–24)</b>
+      <ul>
+        <li>Prohibition of human trafficking and forced labor (Article 23)</li>
+        <li>Ban on child labor in hazardous jobs (Article 24)</li>
+      </ul>
+    </li>
+
+    <li><b>Maternity Benefit Act, 1961</b>
+      <ul>
+        <li>Provides paid maternity leave (up to 26 weeks) and job protection during pregnancy.</li>
+      </ul>
+    </li>
+
+    <li><b>Dowry Prohibition Act, 1961</b>
+      <ul>
+        <li>Giving or taking dowry is illegal and punishable.</li>
+      </ul>
+    </li>
+
+    <li><b>Protection of Women from Domestic Violence Act, 2005</b>
+      <ul>
+        <li>Women are protected from physical, emotional, sexual, and economic abuse in the household.</li>
+        <li>Provides for shelter homes, medical aid, and protection orders.</li>
+      </ul>
+    </li>
+
+    <li><b>Sexual Harassment at Workplace Act, 2013</b>
+      <ul>
+        <li>Guarantees a safe working environment free from sexual harassment.</li>
+        <li>Every office/institution must have an Internal Complaints Committee (ICC).</li>
+      </ul>
+    </li>
+
+    <li><b>Equal Remuneration Act, 1976</b>
+      <ul>
+        <li>Women must be paid the same as men for the same work.</li>
+      </ul>
+    </li>
+
+    <li><b>Hindu Succession (Amendment) Act, 2005</b>
+      <ul>
+        <li>Daughters have equal rights in ancestral property, just like sons.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Work in Safe Conditions</b>
+      <ul>
+        <li>Factories Act and Shops & Establishments Acts ensure safe working conditions for women.</li>
+        <li>Rules about rest breaks, safety measures, and restrictions on night shifts.</li>
+      </ul>
+    </li>
+
+    <li><b>Prohibition of Child Marriage Act, 2006</b>
+      <ul>
+        <li>Legal minimum age of marriage for women is 18 years.</li>
+        <li>Child marriage is punishable by law.</li>
+      </ul>
+    </li>
+
+    <li><b>Immoral Traffic (Prevention) Act, 1956</b>
+      <ul>
+        <li>Prohibits trafficking of women and girls for prostitution and exploitation.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Constitutional Remedies (Article 32)</b>
+      <ul>
+        <li>Women can directly approach the Supreme Court if their rights are violated.</li>
+      </ul>
+    </li>
+  </ol>
+  <button onclick="goBack()">Back</button>
+  </div>
+  <div id="page3" class="content">
+    <center><h1 style="color: blue;">Basic Child Rights in India</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Children</h2>
+
+  <p>These rights protect children against exploitation, guarantee education, health, and ensure their safety and development.</p>
+
+  <ol>
+    <li><b>Right to Equality (Articles 14–15)</b>
+      <ul>
+        <li>Every child is equal before the law and must not face discrimination.</li>
+        <li>No discrimination on the basis of caste, sex, religion, or place of birth (Article 15).</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Education (Article 21A)</b>
+      <ul>
+        <li>Free and compulsory education for children between 6–14 years of age.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Protection against Exploitation (Articles 23–24)</b>
+      <ul>
+        <li>Prohibition of human trafficking and bonded labor (Article 23).</li>
+        <li>No child below 14 years can work in hazardous jobs, factories, or mines (Article 24).</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Early Childhood Care (Article 45 – Directive Principle)</b>
+      <ul>
+        <li>Children below 6 years have the right to early childhood care and nutrition.</li>
+      </ul>
+    </li>
+
+    <li><b>Protection of Children from Sexual Offences (POCSO) Act, 2012</b>
+      <ul>
+        <li>Provides protection against sexual abuse, harassment, and exploitation.</li>
+        <li>Child-friendly procedures for reporting, recording, and trial of cases.</li>
+      </ul>
+    </li>
+
+    <li><b>Juvenile Justice (Care and Protection of Children) Act, 2015</b>
+      <ul>
+        <li>Special care, protection, and rehabilitation for children in conflict with law and children in need of care.</li>
+        <li>Ensures adoption, foster care, and rehabilitation measures.</li>
+      </ul>
+    </li>
+
+    <li><b>Child Labour (Prohibition and Regulation) Act, 1986 (Amended 2016)</b>
+      <ul>
+        <li>Prohibits employment of children below 14 years in any occupation.</li>
+        <li>Allows children to help in family businesses only after school hours and not in hazardous work.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Health and Nutrition</b>
+      <ul>
+        <li>Integrated Child Development Services (ICDS) provides food, health checkups, and immunization for children under 6 years.</li>
+      </ul>
+    </li>
+
+    <li><b>Prohibition of Child Marriage Act, 2006</b>
+      <ul>
+        <li>Legal minimum age of marriage is 18 years for girls and 21 years for boys.</li>
+        <li>Child marriage is punishable by law.</li>
+      </ul>
+    </li>
+
+    <li><b>Right to Constitutional Remedies (Article 32)</b>
+      <ul>
+        <li>Children (through parents/guardians) can approach the Supreme Court if their rights are violated.</li>
+      </ul>
+    </li>
+  </ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page4" class="content" style="background-color:rgb(255, 253, 253)">
+    <center><h1 style="color: blue;">MAJOR CRIME LAWS IN INDIA</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Important Sections from Indian Law</h2>
+
+  <p>These laws define and punish criminal acts in India. They aim to protect society and ensure justice through fair trials and punishments.</p>
+
+  <h3>1. Indian Penal Code (IPC), 1860</h3>
+  <ul>
+    <li><strong>Section 302</strong> – Punishment for Murder</li>
+    <li><strong>Section 307</strong> – Attempt to Murder</li>
+    <li><strong>Section 375 & 376</strong> – Definition and Punishment for Rape</li>
+    <li><strong>Section 354</strong> – Assault on Woman to Outrage Her Modesty</li>
+    <li><strong>Section 363</strong> – Kidnapping</li>
+    <li><strong>Section 392</strong> – Robbery</li>
+    <li><strong>Section 420</strong> – Cheating</li>
+    <li><strong>Section 498A</strong> – Cruelty by Husband or In-laws</li>
+    <li><strong>Section 124A</strong> – Sedition (Under review by courts)</li>
+  </ul>
+
+  <h3>2. Code of Criminal Procedure (CrPC), 1973</h3>
+  <ul>
+    <li>Deals with procedures for arrest, investigation, trial, bail, and appeal</li>
+    <li>Ensures rights of the accused and fair justice</li>
+  </ul>
+
+  <h3>3. Indian Evidence Act, 1872</h3>
+  <ul>
+    <li>Defines what evidence is admissible in court</li>
+    <li>Ensures fair trial based on facts and proof</li>
+  </ul>
+
+  <h3>4. Protection of Children from Sexual Offences (POCSO) Act, 2012</h3>
+  <ul>
+    <li>Special law to protect children from sexual abuse and exploitation</li>
+    <li>Provides for child-friendly investigation and fast-track courts</li>
+  </ul>
+
+  <h3>5. Information Technology (IT) Act, 2000</h3>
+  <ul>
+    <li>Deals with cyber crimes like hacking, identity theft, cyberbullying, and online fraud</li>
+    <li>Includes penalties for publishing or transmitting obscene material online</li>
+  </ul>
+
+  <h3>6. Narcotic Drugs and Psychotropic Substances (NDPS) Act, 1985</h3>
+  <ul>
+    <li>Punishes possession, trade, and production of illegal drugs</li>
+    <li>Strict laws with heavy penalties including imprisonment</li>
+  </ul>
+
+  <h3>7. Prevention of Corruption Act, 1988</h3>
+  <ul>
+    <li>Punishes bribery and corruption by public servants</li>
+    <li>Applicable to government officials and politicians</li>
+  </ul>
+
+  <h3>8. Unlawful Activities (Prevention) Act (UAPA), 1967</h3>
+  <ul>
+    <li>Used to prevent terrorism and activities against the sovereignty of India</li>
+    <li>Allows investigation of individuals or organizations suspected of unlawful activities</li>
+  </ul>
+    
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide buttons container
+      document.getElementById('buttonsContainer').style.display = 'none';
+
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show the selected content div
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function goBack() {
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show buttons container again
+      document.getElementById('buttonsContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

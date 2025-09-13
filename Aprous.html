@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-page Buttons with Back</title>
+  <style>
+  
+
+    .ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgb(158, 158, 237);
+      color: #fff;
+      font-size: 20px;
+      padding: 7px;
+      top: 50px;
+      left: 10px;
+      z-index: 1000;
+    }
+
+    /* Animated text */
+    .ticker span {
+      display: inline-block;
+      padding-left: 100%; /* start off-screen (right side) */
+      animation: scrollText 12s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sign Up Form Section -->
+
+
+  <!-- Ticker Section -->
+  <div class="ticker">
+    <span id="tickerText"></span>
+  </div>
+
+  <script>
+    // Your points/sentences
+    const sentences = [
+      "Knowledge is Power 💡 – When you know the law, no one can silence you.",
+
+"Ignorance is Weakness ❌ – Not knowing your rights makes you an easy target.",
+
+"Stand Tall, Fear None 🛡️ – The law gives you courage to face injustice boldly.",
+
+"Be the Voice of Change ✊🏻 – Every great revolution started with people who knew their rights.",
+
+"Freedom Needs Awareness 🔑 – Rights are useless unless you know and use them.",
+
+"Turn Knowledge into Strength ⚡ – Law transforms ordinary people into fearless citizens.",
+
+"Protect Your Future 🌍 – Learning laws today saves you and your family tomorrow.",
+
+"From Silent to Strong 🔥 – Don’t suffer quietly; law gives you the words to fight back.",
+
+"Respect Comes with Awareness 💪 – People listen when you speak with the power of law.",
+
+"Be a Warrior of Justice ⚖️ – The strongest citizens are those armed with legal knowledge."
+    ];
+
+    // Pick a random sentence
+    const randomSentence = sentences[Math.floor(Math.random() * sentences.length)];
+
+    // Put it inside ticker
+    document.getElementById("tickerText").textContent = randomSentence;
+    function showPage(pageId) {
+    // Hide the buttons container
+    document.getElementById('buttonsContainer').style.display = 'none';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+
+    // Show the requested page
+    document.getElementById(pageId).style.display = 'block';
+  }
+  function goBack() {
+    // Show the buttons container
+    document.getElementById('buttonsContainer').style.display = 'flex';
+
+    // Hide all content sections
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(content => content.style.display = 'none');
+  }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Grid container for cards */
+    #buttonsContainer {
+      display: flex;
+      flex-direction: column;
+      
+      gap: 20px;
+      width: 100%;
+      margin-top: 25px;
+    }
+    .content button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #388E3C;
+    }
+
+    /* Hide all content sections initially */
+    .content {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<center><h1 style="color:#070707;">🗽UNITED STATES</h1></center>
+  <!-- Card Container -->
+  <div id="buttonsContainer">
+    <div class="card" onclick="showPage('page1')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3448/3448339.png" alt="Human Rights">
+      <h3>Human Rights in the US</h3>
+      <p>Fundamental freedoms and equality for every person.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page2')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" alt="Women Rights">
+      <h3>United states Women Rights</h3>
+      <p>Equality, dignity and protection for women in society.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page3')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Child Laws">
+      <h3>Child Laws in US</h3>
+      <p>Safety, education and protection of children.</p>
+      <button>Click Here to Go</button>
+    </div>
+
+    <div class="card" onclick="showPage('page4')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Crime Laws">
+
+      <h3>Crime Laws in the US</h3>
+      <p>Key sections of IPC, CrPC, and other laws.</p>
+      <button>Click Here to Go</button>
+    </div>
+  </div>
+</head>
+<body>
+
+  <!-- Buttons Container -->
+
+  <!-- Content Areas -->
+  <div id="page1" class="content" style="background-color:mintcream;">
+    <center><h2 style="color: blue;">🗽 BASIC HUMAN RIGHTS</h2></center>
+    
+
+<h2 style="color:palevioletred;">Fundamental Rights in the United States (Primarily from the Bill of Rights)</h2>
+
+<p>These rights protect individuals against any unfair treatment by the state and guarantee freedoms essential for the development of every person.</p>
+<ol>
+  <li>
+    <strong>Right to Equality</strong>
+    <ul>
+      <li>Equal protection under the law (14th Amendment)</li>
+      <li>No discrimination based on race, religion, gender, or origin (Civil Rights Act of 1964)</li>
+      <li>Due process of law (5th and 14th Amendments)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Freedom</strong>
+    <ul>
+      <li>Freedom of speech and expression (1st Amendment)</li>
+      <li>Freedom to assemble peacefully (1st Amendment)</li>
+      <li>Freedom of the press (1st Amendment)</li>
+      <li>Freedom of movement and residence (Privileges & Immunities Clause)</li>
+      <li>Protection against unreasonable searches and seizures (4th Amendment)</li>
+      <li>Protection from self-incrimination and double jeopardy (5th Amendment)</li>
+      <li>Right to a fair and speedy trial (6th Amendment)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right Against Exploitation</strong>
+    <ul>
+      <li>Abolition of slavery and forced labor (13th Amendment)</li>
+      <li>Prohibition of child labor (Fair Labor Standards Act)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Freedom of Religion</strong>
+    <ul>
+      <li>Freedom to practice any religion (1st Amendment)</li>
+      <li>No government establishment of religion (1st Amendment)</li>
+      <li>Separation of church and state</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Cultural and Educational Rights</strong>
+    <ul>
+      <li>Freedom to express and preserve cultural identity (1st Amendment)</li>
+      <li>Equal access to public education (14th Amendment, Title VI of Civil Rights Act)</li>
+      <li>Right to establish private and religious schools (1st Amendment)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Legal Remedies</strong>
+    <ul>
+      <li>Right to approach courts for enforcement of rights</li>
+      <li>Writ of habeas corpus (Article I, Section 9)</li>
+      <li>Judicial review and constitutional protection (Marbury v. Madison)</li>
+    </ul>
+  </li>
+</ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page2" class="content" style="background-color: beige;">
+  <center><h1 style="color: blue;">👩‍⚖️Basic Women's Rights in US</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Women</h2>
+
+  <p>These rights protect women from discrimination, ensure equal opportunity, and empower them in social, political, and economic life.</p>
+
+<ol>
+  <li>
+    <strong>Right to Equality and Non-Discrimination</strong>
+    <ul>
+      <li>Equal protection under the law (14th Amendment)</li>
+      <li>Prohibition of sex-based discrimination (Title VII of Civil Rights Act of 1964)</li>
+      <li>Equal Pay for Equal Work (Equal Pay Act of 1963)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Vote and Political Participation</strong>
+    <ul>
+      <li>Women's right to vote (19th Amendment, 1920)</li>
+      <li>Equal access to run for public office</li>
+      <li>Protection against voter suppression (Voting Rights Act of 1965)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Reproductive Rights and Bodily Autonomy</strong>
+    <ul>
+      <li>Access to contraception (Griswold v. Connecticut, 1965)</li>
+      <li>Right to reproductive health care (subject to evolving legal interpretations)</li>
+      <li>Right to privacy in medical decisions (14th Amendment Due Process Clause)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Protection from Violence and Harassment</strong>
+    <ul>
+      <li>Violence Against Women Act (VAWA, 1994)</li>
+      <li>Protection from sexual harassment at work (Title VII, Civil Rights Act)</li>
+      <li>State and federal protections against domestic violence</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Educational Rights</strong>
+    <ul>
+      <li>Equal access to education (Title IX of Education Amendments of 1972)</li>
+      <li>Protection from gender-based discrimination in schools and colleges</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Workplace Rights</strong>
+    <ul>
+      <li>Protection against pregnancy discrimination (Pregnancy Discrimination Act of 1978)</li>
+      <li>Family and medical leave (Family and Medical Leave Act of 1993)</li>
+      <li>Right to report harassment without retaliation</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Legal Remedies</strong>
+    <ul>
+      <li>Right to file complaints with EEOC and in federal courts</li>
+      <li>Right to sue for discrimination or harassment</li>
+      <li>Access to legal aid and advocacy services</li>
+    </ul>
+  </li>
+</ol>
+  <button onclick="goBack()">Back</button>
+  </div>
+  <div id="page3" class="content">
+    <center><h1 style="color: blue;">Basic Child Rights in US</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Fundamental and Legal Rights for Children</h2>
+  <p>These rights protect children’s well-being, development, safety, and education, ensuring their healthy growth and protection from harm.</p>
+
+<ol>
+  <li>
+    <strong>Right to Protection</strong>
+    <ul>
+      <li>Protection from abuse, neglect, and exploitation (Child Abuse Prevention and Treatment Act)</li>
+      <li>Prohibition of child labor in hazardous conditions (Fair Labor Standards Act)</li>
+      <li>Protection from trafficking and exploitation (Trafficking Victims Protection Act)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Education</strong>
+    <ul>
+      <li>Access to free public education (Every Student Succeeds Act)</li>
+      <li>Protection from discrimination in education (Title IX, IDEA)</li>
+      <li>Right to special education and accommodations for disabilities (IDEA)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Health and Well-being</strong>
+    <ul>
+      <li>Access to healthcare and immunizations (Children’s Health Insurance Program - CHIP)</li>
+      <li>Nutrition support programs (National School Lunch Program)</li>
+      <li>Protection of mental health and well-being</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Family and Care</strong>
+    <ul>
+      <li>Right to live with and be cared for by parents or guardians</li>
+      <li>Support for foster care and adoption systems</li>
+      <li>Protection of rights in juvenile justice system</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Participate and Be Heard</strong>
+    <ul>
+      <li>Right to express opinions in matters affecting them (UN CRC principles influence)</li>
+      <li>Access to advocacy and child welfare services</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Right to Legal Remedies</strong>
+    <ul>
+      <li>Right to seek protection and legal action through child protective services</li>
+      <li>Access to courts and legal representation in juvenile matters</li>
+    </ul>
+  </li>
+</ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div id="page4" class="content" style="background-color:rgb(255, 253, 253)">
+    <center><h1 style="color: blue;">MAJOR CRIME LAWS IN US</h1></center>
+  <h2 style="color: palevioletred;">⚖️&nbsp;&nbsp;Crime Laws in the United States</h2>
+  <p>These laws define offenses, prescribe punishments, and ensure justice and public safety.</p>
+
+<ol>
+  <li>
+    <strong>Criminal Offenses</strong>
+    <ul>
+      <li>Violent crimes (e.g., murder, assault, robbery)</li>
+      <li>Property crimes (e.g., burglary, theft, arson)</li>
+      <li>White-collar crimes (e.g., fraud, embezzlement)</li>
+      <li>Drug-related offenses (possession, trafficking)</li>
+      <li>Cybercrimes (hacking, identity theft)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Due Process Rights</strong>
+    <ul>
+      <li>Presumption of innocence until proven guilty (5th Amendment)</li>
+      <li>Right to a fair trial (6th Amendment)</li>
+      <li>Right to legal counsel (6th Amendment)</li>
+      <li>Protection against self-incrimination (5th Amendment)</li>
+      <li>Protection from double jeopardy (5th Amendment)</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Law Enforcement and Investigation</strong>
+    <ul>
+      <li>Requirements for lawful search and seizure (4th Amendment)</li>
+      <li>Miranda rights – right to remain silent and legal counsel</li>
+      <li>Use of warrants for arrests and searches</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Sentencing and Punishment</strong>
+    <ul>
+      <li>Range of punishments: fines, probation, imprisonment, death penalty (varies by state)</li>
+      <li>Rehabilitation and parole systems</li>
+      <li>Sentencing guidelines to ensure fairness</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Juvenile Justice</strong>
+    <ul>
+      <li>Separate system for juvenile offenders</li>
+      <li>Focus on rehabilitation and protection</li>
+      <li>Right to due process in juvenile courts</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Victims’ Rights</strong>
+    <ul>
+      <li>Right to be informed and present during proceedings</li>
+      <li>Right to restitution and protection from the accused</li>
+      <li>Access to victim support services</li>
+    </ul>
+  </li>
+</ol>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide buttons container
+      document.getElementById('buttonsContainer').style.display = 'none';
+
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show the selected content div
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function goBack() {
+      // Hide all content divs
+      const contents = document.querySelectorAll('.content');
+      contents.forEach(c => c.style.display = 'none');
+
+      // Show buttons container again
+      document.getElementById('buttonsContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
